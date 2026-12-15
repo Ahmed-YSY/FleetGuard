@@ -1,19 +1,20 @@
-# ─── Arduino / ESP32 build artifacts ───────────────────────────────
+# Secrets
+secrets.h
+.env
+*.secret
+
+# Arduino build output
 build/
 *.bin
 *.elf
-*.hex
 *.map
-.arduino/
-*.tmp
 
-# Secrets — keep credentials out of version control
-secrets.h
-secrets.h.*
-*.secret
+# Node.js
+node_modules/
+coverage/
+*.log
 
-# ─── KiCad ─────────────────────────────────────────────────────────
-# Auto-generated caches, local prefs, lock files, and backups
+# KiCad
 fp-info-cache
 *-cache.lib
 *.kicad_prl
@@ -22,20 +23,17 @@ fp-info-cache
 *.sch-bak
 *-backups/
 \#auto_saved_files#
-*.lck
 _autosave-*
-
-# ─── Autodesk Inventor ─────────────────────────────────────────────
-OldVersions/
 *.lck
+
+# Autodesk Inventor
+OldVersions/
 *.bak.i*
 *.idw.bak
-# (Keep the .ipt / .iam / .iam source parts tracked.)
 
-# ─── Operating system / editor cruft ───────────────────────────────
+# Operating system and editors
 .DS_Store
 Thumbs.db
-ehthumbs.db
 desktop.ini
 *.swp
 *~

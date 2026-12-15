@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# KiCad writes the schematic and board itself
+*.kicad_sch linguist-generated
+*.kicad_pcb linguist-generated
+hardware/pcb/gerbers/** linguist-generated
+
+*.ipt binary
+*.iam binary
+*.pdf binary
+*.png binary
+*.jpg binary

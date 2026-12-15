@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: ${{ matrix.sketch }} (${{ matrix.board }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sketch: tracker, board: esp32c3 }
+          - { sketch: tracker, board: esp32 }
+          - { sketch: obd_simulator, board: esp32c3 }
+          - { sketch: obd_simulator, board: esp32 }
+          - { sketch: bench/battery_monitor, board: esp32 }
+          - { sketch: bench/current_monitor, board: esp32 }
+          - { sketch: bench/fuel_level_monitor, board: esp32 }
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install board package and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.8
+          arduino-cli lib install TinyGSM@0.12.0 PubSubClient@2.8 ArduinoJson@7.4.3 WebSockets@2.7.2 INA226@0.6.6
+      - name: Compile
+        run: arduino-cli compile --warnings default --fqbn esp32:esp32:${{ matrix.board }} firmware/${{ matrix.sketch }}
+
+  packet-layout:
+    name: Firmware source checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: diff firmware/tracker/obd_packet.h firmware/obd_simulator/obd_packet.h
+      - name: Every firmware file names its license
+        run: |
+          missing=$(grep -rL "SPDX-License-Identifier" firmware --include=*.ino --include=*.cpp --include=*.h || true)
+          if [ -n "$missing" ]; then echo "$missing"; exit 1; fi
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test

@@ -1,0 +1,13 @@
+No,Component,Specification,Qty,Unit price (Rp),Total (Rp)
+1,ESP32-C3-DevKitM-1,"Wi-Fi, Bluetooth",1,48500,48500
+2,Micro limit switch,Case and fuel cap,2,3500,7000
+3,Magnetic reed switch,MC-38,2,7500,15000
+4,Solar charger module,CN3791 6 V,1,38000,38000
+5,Battery holder,3 cells in parallel,1,14000,14000
+6,Solar panel,Monocrystalline 6 W 6 V,1,89000,89000
+7,18650 cell,3000 mAh,3,75000,225000
+8,Battery protection board (BMS),1S 15 A,2,8000,16000
+9,SIM7600G module,4G LTE and GNSS,1,985000,985000
+10,Boost converter,XL6009,1,26000,26000
+11,Battery charger,TP5100,2,9125,18250
+,Total,,17,,1481750
