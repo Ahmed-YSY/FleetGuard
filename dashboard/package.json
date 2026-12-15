@@ -1,0 +1,41 @@
+{
+  "name": "sgu-logistics",
+  "version": "1.0.0",
+  "description": "SGU Logistics & Telemetry Dashboard",
+  "author": "Monzer · github.com/moonr5/Vision",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "simulate": "node tools/simulate.js",
+    "test": "jest --runInBand",
+    "test:server": "jest tests/server.test.js --runInBand",
+    "test:database": "jest tests/database --runInBand",
+    "lint": "eslint server.js integration tests tools public/login.js public/database",
+    "lint:fix": "eslint server.js integration tests tools public/login.js public/database --fix",
+    "format": "prettier --write \"server.js\" \"integration/*.js\" \"tests/**/*.js\" \"public/login.js\" \"public/database/*.js\"",
+    "format:check": "prettier --check \"server.js\" \"integration/*.js\" \"tests/**/*.js\" \"public/login.js\" \"public/database/*.js\""
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mqtt": "^5.3.4",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "fake-indexeddb": "^6.0.0",
+    "jest": "^29.7.0",
+    "jsdom": "^24.1.3",
+    "prettier": "^3.4.2",
+    "sql.js": "^1.12.0"
+  },
+  "overrides": {
+    "qs": "^6.17.2"
+  }
+}
