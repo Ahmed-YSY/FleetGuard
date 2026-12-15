@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // Fuel level and the theft checks that run on the tracker.
 //
 //   1. Probe drop      the analog probe falls 10 % within one second

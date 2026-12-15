@@ -5,7 +5,8 @@ FleetGuard tracker. A Node.js server reads the MQTT messages and streams them to
 
 <img src="../docs/images/dashboard.jpg" alt="Dashboard with simulated data">
 
-*The screenshot shows simulated data. The orders, drivers and customers are samples.*
+*The screenshot shows simulated data. The orders, drivers and customers are samples. Map data ©
+[OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
 This is a modified copy of [moonr5/Vision](https://github.com/moonr5/Vision) (commit
 `d0a16bd`). It has its own [license](LICENSE): free for academic use, commercial use needs an
@@ -46,8 +47,10 @@ own history in SQLite.
   use your own broker with a login for real vehicles.
 - Without `DASHBOARD_PASSWORD` the dashboard is open to everyone who can reach the server.
 - The page loads its libraries from public CDNs and map tiles from OpenStreetMap. To draw the
-  route along the roads it sends positions to the public OSRM server. The sample drivers use
-  pictures from randomuser.me.
+  route along the roads it sends positions to the public OSRM server. All services and their
+  terms are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- Before you track real drivers, read the part about personal data in the
+  [legal notice](../NOTICE.md#personal-data).
 - Gemini and Telegram are optional. Their keys are entered in the settings page and stay in
   the browser.
 - The Python services for route and fleet analysis are not included. They are in the original

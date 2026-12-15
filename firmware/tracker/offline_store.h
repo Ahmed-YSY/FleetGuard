@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // Keeps unsent events in flash (LittleFS) and uploads them when 4G is back.
 //
 //   /telemetry.log  new events are added here while the network is down

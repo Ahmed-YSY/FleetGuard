@@ -1,5 +1,6 @@
 // FleetGuard bench tool: battery monitor (ESP32 + MAX17048)
-// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa. All rights reserved.
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 //
 // Logs the voltage of one Li-ion cell for long discharge tests. The ESP32
 // opens its own Wi-Fi network, so it works anywhere. One averaged record is

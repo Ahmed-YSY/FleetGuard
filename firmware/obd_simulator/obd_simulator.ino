@@ -1,5 +1,6 @@
 // FleetGuard OBD-II simulator
-// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa. All rights reserved.
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 //
 // Stands in for the OBD-II node, so the tracker can be tested without a car.
 // Set values in the Serial Monitor (115200 baud, newline) and the ESP32 sends

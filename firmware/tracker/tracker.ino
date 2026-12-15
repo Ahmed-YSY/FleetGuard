@@ -1,5 +1,6 @@
 // FleetGuard vehicle tracker
-// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa. All rights reserved.
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 //
 // Reads GNSS from a SIM7600G, OBD-II data from a second ESP32 (ESP-NOW) and
 // four security switches, and publishes everything over 4G with MQTT. Events

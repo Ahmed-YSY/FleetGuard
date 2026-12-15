@@ -38,11 +38,15 @@ jobs:
         run: arduino-cli compile --warnings default --fqbn esp32:esp32:${{ matrix.board }} firmware/${{ matrix.sketch }}
 
   packet-layout:
-    name: ESP-NOW packet copies match
+    name: Firmware source checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: diff firmware/tracker/obd_packet.h firmware/obd_simulator/obd_packet.h
+      - name: Every firmware file names its license
+        run: |
+          missing=$(grep -rL "SPDX-License-Identifier" firmware --include=*.ino --include=*.cpp --include=*.h || true)
+          if [ -n "$missing" ]; then echo "$missing"; exit 1; fi
 
   dashboard:
     runs-on: ubuntu-latest

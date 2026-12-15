@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // The three ways the tracker goes to sleep. All of them use deep sleep, and
 // the chip restarts from setup() when it wakes up.
 #pragma once

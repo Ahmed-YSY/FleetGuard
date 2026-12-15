@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // Frame sent by the OBD-II node over ESP-NOW.
 //
 // The tracker and the OBD-II node must use the same layout. This file exists

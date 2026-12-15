@@ -78,3 +78,9 @@ as they are, because the assembly refers to them.
 | | **Total** | | **17** | **1,481,750** |
 
 Prices are from 2026, without PCB, 3D printing and the OBD-II node.
+
+## Before you build one
+
+The device is a prototype with lithium-ion cells and radio modules, and it has no vehicle or radio
+approval. Read the [legal notice](../NOTICE.md) first. The design files are for noncommercial use,
+see [LICENSE](../LICENSE).

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // ESP-NOW link to the OBD-II node. Every valid frame also counts as the
 // heartbeat that keeps the tracker awake.
 #pragma once

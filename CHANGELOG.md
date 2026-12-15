@@ -30,6 +30,13 @@ device.
 - Renamed the KiCad project and exported one set of Gerber and drill files.
 - Added wiring tables for both boards and a parts list as CSV.
 
+### License
+
+- The firmware and hardware now use the PolyForm Strict License 1.0.0 with extra permissions for
+  evaluation, contributions and quoting. It replaces the "all rights reserved" text of 1.0.0.
+- Added a legal notice, third-party notices, a security policy, contribution rules and a
+  citation file. Every firmware file names its copyright and license.
+
 ### Dashboard
 
 - Added the web dashboard, based on moonr5/Vision. Changes are listed in

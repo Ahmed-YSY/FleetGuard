@@ -1,6 +1,7 @@
 # FleetGuard
 
 [![CI](https://github.com/Ahmed-YSY/FleetGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Ahmed-YSY/FleetGuard/actions/workflows/ci.yml)
+[![License: source available, noncommercial](https://img.shields.io/badge/license-source%20available%2C%20noncommercial-blue)](LICENSE)
 
 A GPS tracker for trucks with its own solar-charged battery. It reports position, engine
 data, fuel theft and opened doors over 4G, and keeps the data when there is no network.
@@ -41,7 +42,8 @@ flowchart LR
 
 <img src="docs/images/dashboard.jpg" alt="Dashboard showing a simulated drive through Jakarta">
 
-*Dashboard with simulated data. Orders and drivers are samples.*
+*Dashboard with simulated data. Orders and drivers are samples. Map data ©
+[OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.*
 
 ## Test results
 
@@ -91,11 +93,25 @@ to see other people's test messages. To build the device, start with [firmware/]
 - Wi-Fi, SIM and MQTT logins go in `secrets.h` and `.env`. Both files are git-ignored.
 - The default MQTT broker is public and has no encryption. For real vehicles, use your own
   broker with a login. The firmware does not support TLS yet.
+- [SECURITY.md](SECURITY.md) lists the known limits and says how to report a problem.
 
-## Credits and license
+## License and credits
 
 Built by Ahmed Yousef Saeed Khalifa together with [moonr5](https://github.com/moonr5).
 
-Firmware and hardware: © 2026 Ahmed Yousef Saeed Khalifa, all rights reserved, see
-[LICENSE](LICENSE). The dashboard is based on [moonr5/Vision](https://github.com/moonr5/Vision)
-and keeps [its own license](dashboard/LICENSE).
+| Part | Copyright | License |
+| --- | --- | --- |
+| Firmware, hardware, documents | © 2026 Ahmed Yousef Saeed Khalifa | [PolyForm Strict 1.0.0 with extra permissions](LICENSE) |
+| Dashboard, based on [moonr5/Vision](https://github.com/moonr5/Vision) | © 2025–2026 moonr5, changes © 2026 Ahmed Yousef Saeed Khalifa | [SGU Logistics Source Available License](dashboard/LICENSE) |
+| Libraries, maps, fonts | their authors | [Third-party notices](THIRD_PARTY_NOTICES.md) |
+
+You may study, build and run the project for noncommercial purposes. Commercial use, selling
+devices and sharing copies need written permission. For a commercial license, open an issue with
+the title "License request".
+
+This is a prototype, not a certified product. Read the [legal notice](NOTICE.md) about personal
+data, safety and radio approval before you put it in a vehicle. "FleetGuard" is a working title
+and has no connection to the Fleetguard® filter brand.
+
+To cite the project, use [CITATION.cff](CITATION.cff). To help, see
+[CONTRIBUTING.md](CONTRIBUTING.md).

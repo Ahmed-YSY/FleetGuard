@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // FleetGuard tracker: board pins, timings and thresholds.
 // Private values (SIM login, MQTT login, your own topic) go in secrets.h,
 // which is git-ignored. Copy secrets.example.h to secrets.h to start.
