@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // Current log page. Self-contained: no CDN, works without internet.
 #pragma once
 

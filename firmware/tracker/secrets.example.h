@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // Copy this file to secrets.h and fill in your own values.
 // secrets.h is git-ignored, so it never reaches the repository.
 #pragma once

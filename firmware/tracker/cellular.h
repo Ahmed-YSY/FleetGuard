@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+//
 // SIM7600G: 4G data, MQTT and GNSS. All modem traffic shares one UART, so
 // everything in here takes the same lock before it talks to the modem.
 #pragma once

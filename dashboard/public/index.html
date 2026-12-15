@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Made by Monzer · github.com/moonr5/Vision">
-    <link rel="icon" href="z_logo.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <title>Logistics | Active Orders Dashboard</title>
     <script>
         (function() {
@@ -326,6 +326,12 @@
         }
         .leaflet-bottom .leaflet-control {
             margin-bottom: 0.75rem;
+        }
+        .leaflet-bottom .leaflet-control-attribution {
+            margin-bottom: 0.4rem;
+            padding: 1px 8px;
+            font-size: 10px;
+            color: #374151;
         }
 
         /* Animations */
@@ -1966,19 +1972,7 @@
             <div class="flex items-center gap-4">
                 <div class="flex items-center gap-2">
                     <div class="h-8 w-auto flex items-center">
-                        <svg class="h-5 w-auto" viewBox="0 0 110 32" xmlns="http://www.w3.org/2000/svg" aria-label="SGU logo" role="img">
-                            <defs>
-                                <linearGradient id="sguG" x1="0" x2="1" y1="0" y2="1">
-                                    <stop offset="0" stop-color="#1E40AF"/>
-                                    <stop offset="1" stop-color="#0F2A6B"/>
-                                </linearGradient>
-                            </defs>
-                            <text x="0" y="24" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial" font-size="26" font-weight="800">
-                                <tspan fill="#06B6D4">S</tspan>
-                                <tspan fill="url(#sguG)" dx="-2">G</tspan>
-                                <tspan fill="#06B6D4" dx="-2">U</tspan>
-                            </text>
-                        </svg>
+                        <span class="text-lg font-bold text-gray-800 whitespace-nowrap">Fleet <span class="text-indigo-600">Dashboard</span></span>
                     </div>
                 </div>
                 <p class="text-xs text-gray-400 header-tagline">Explore & track your shipments</p>
@@ -2579,7 +2573,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <div class="w-6 h-6 rounded-full flex items-center justify-center overflow-hidden ring-1 ring-gray-200">
-                                <img src="z_logo.png" alt="Logo" class="w-full h-full object-cover">
+                                <img src="icon.svg" alt="" class="w-full h-full object-cover">
                             </div>
                             <div>
                                 <h3 class="font-bold text-gray-800 text-sm">AI Analyst</h3>
@@ -2751,7 +2745,7 @@
                 <div class="mt-4 bg-gray-50 border border-gray-100 rounded-xl p-4">
                     <div class="text-[10px] text-gray-400 uppercase font-semibold mb-2">Cover Page Preview</div>
                     <div class="border-b-2 border-indigo-500 pb-2 mb-2">
-                        <h1 id="pdf-preview-title" class="text-base font-bold text-gray-800 truncate">SGU Telemetry Report</h1>
+                        <h1 id="pdf-preview-title" class="text-base font-bold text-gray-800 truncate">Fleet Telemetry Report</h1>
                     </div>
                     <div class="text-[10px] text-gray-400">Generated: Just now</div>
                 </div>
@@ -2897,6 +2891,14 @@
 
                 <div class="text-[11px] text-amber-600 bg-amber-50 p-3 rounded-xl mb-4">
                     <span class="font-semibold">⚠️ Security Note:</span> Settings are stored in localStorage. For production, use a secure backend.
+                </div>
+
+                <div class="text-[11px] leading-relaxed text-gray-500 bg-gray-50 p-3 rounded-xl">
+                    <p>Powered by SGU Logistics &amp; Telemetry Dashboard<br>
+                    Copyright &copy; 2025–2026 <a class="underline" href="https://github.com/moonr5/Vision">moonr5</a><br>
+                    Licensed under the SGU Logistics Source Available License v1.0</p>
+                    <p class="mt-2">Modified for FleetGuard by Ahmed Yousef Saeed Khalifa, 2026.
+                    Orders, drivers and customers are made-up samples.</p>
                 </div>
 
                 <div id="settings-feedback" class="text-sm mt-4"></div>
@@ -3724,7 +3726,7 @@
             // Modal Listener
             if (pdfTitleInput) {
                 pdfTitleInput.addEventListener('input', (e) => {
-                    pdfPreviewTitle.innerText = e.target.value || "SGU Telemetry Report";
+                    pdfPreviewTitle.innerText = e.target.value || "Fleet Telemetry Report";
                 });
             }
         });
@@ -3786,7 +3788,7 @@
 
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            const title = 'SGU Fleet Report';
+            const title = 'Fleet Report';
 
             doc.setFontSize(18);
             doc.text(title, 14, 22);
@@ -3812,7 +3814,7 @@
             const form = new FormData();
             form.append('chat_id', String(chatId));
             form.append('document', pdfBlob, filename);
-            form.append('caption', `SGU Logistics Fleet Report\nDistance: ${totalDistance.toFixed(2)} km | Max Speed: ${maxSpeed.toFixed(1)} km/h | Events: ${history.length}`);
+            form.append('caption', `Fleet Report\nDistance: ${totalDistance.toFixed(2)} km | Max Speed: ${maxSpeed.toFixed(1)} km/h | Events: ${history.length}`);
 
             await fetch(`https://api.telegram.org/bot${token}/sendDocument`, { method: 'POST', body: form });
         }
@@ -3885,7 +3887,7 @@
 
                     if (cmd === '/help') {
                         sendTelegramToChat(String(chatId),
-                            `SGU Fleet Commands:\n` +
+                            `Fleet commands:\n` +
                             `/score — active driver safety score\n` +
                             `/events — behavior event summary\n` +
                             `/metrics — live OBD-II metrics\n` +
@@ -4112,7 +4114,7 @@
                     {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: 'SGU Dashboard test' }] }], systemInstruction: { parts: [{ text: 'Test call' }] } })
+                        body: JSON.stringify({ contents: [{ parts: [{ text: 'Dashboard test' }] }], systemInstruction: { parts: [{ text: 'Test call' }] } })
                     }
                 );
                 const j = await response.json();
@@ -4128,25 +4130,25 @@
             streets: {
                 name: 'Streets',
                 url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                attribution: '© OpenStreetMap contributors',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                 maxZoom: 19
             },
             carto: {
                 name: 'Clean',
                 url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                attribution: '©CARTO ©OpenStreetMap',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
                 maxZoom: 20
             },
             satellite: {
                 name: 'Satellite',
                 url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-                attribution: 'Tiles © Esri',
+                attribution: 'Powered by <a href="https://www.esri.com">Esri</a> | Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
                 maxZoom: 18
             },
             dark: {
                 name: 'Dark',
                 url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                attribution: '©CARTO ©OpenStreetMap',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
                 maxZoom: 20
             }
         };
@@ -4161,7 +4163,8 @@
             const _initView = (_savedMapView && _savedMapView.lat && _savedMapView.lng && _savedMapView.zoom)
                 ? _savedMapView : DEFAULT_VIEW;
             map = L.map('map', {
-                attributionControl: false,
+                // The map providers require a visible credit. Do not switch it off.
+                attributionControl: true,
                 zoomControl: false
             }).setView([_initView.lat, _initView.lng], _initView.zoom);
 
@@ -4781,7 +4784,7 @@
                 ? defaultMockedDrivers.find(d => d.id === ACTIVE_DRIVER_ID)?.avatar : null;
             const driverAvatar = activeDriver?.avatar
                 || _mockedAvatar
-                || (activeDriver ? `https://ui-avatars.com/api/?name=${encodeURIComponent(activeDriver.name)}&background=random&color=fff&size=128` : '');
+                || (activeDriver ? getPlaceholderAvatar(activeDriver.name) : '');
             const driverName = activeDriver?.name || 'System';
 
             const map = {
@@ -6079,7 +6082,7 @@
 
             const sensorsLine = `S1 ${sensors.s1 ? "ON" : "OFF"} | S2 ${sensors.s2 ? "ON" : "OFF"} | S3 ${sensors.s3 ? "ON" : "OFF"} | S4 ${sensors.s4 ? "ON" : "OFF"}`;
             const statusMsg = 
-`🚚 <b>SGU Telemetry – Live Snapshot</b>
+`🚚 <b>Fleet Telemetry – Live Snapshot</b>
 Device: ${lastDeviceId}
 Sensors: ${sensorsLine}
 Location: ${locText}
@@ -6648,7 +6651,7 @@ RULES:
         // --- NEW: PDF MODAL LOGIC ---
         function openPDFModal() {
             const dateStr = new Date().toLocaleDateString();
-            pdfTitleInput.value = `SGU Telemetry Report - ${dateStr}`;
+            pdfTitleInput.value = `Fleet Telemetry Report - ${dateStr}`;
             pdfPreviewTitle.innerText = pdfTitleInput.value;
             pdfModal.classList.remove('hidden');
             pdfModal.classList.add('flex');
@@ -7902,18 +7905,18 @@ RULES:
         const ACTIVE_DRIVER_ID = 'drv_1';  // Daniel Cooper is the active driver
         
         // Default mocked driver data - only used to seed database if empty
-        // Using real people photos from randomuser.me API
+        // No photos: the cards show the initials instead
         // Only Daniel Cooper (drv_1) is onroute - he receives real MQTT OBD-II data
         const defaultMockedDrivers = [
-            { id: 'drv_1', driver_id: 'DRV001', name: 'Daniel Cooper', status: 'offduty', phone: '+1 408-555-7210', email: 'daniel@shipnow.com', vehicle_type: 'cargo_van', vehicle_model: 'Mercedes Sprinter', vehicle_color: 'White', vehicle_plate: 'CA 5F3 8LQ', avatar: 'https://randomuser.me/api/portraits/men/32.jpg', completed_deliveries: 156, on_time_rate: 94, isActive: false },
-            { id: 'drv_2', driver_id: 'DRV002', name: 'Ava Martinez', status: 'available', phone: '+1 310-555-2211', email: 'ava@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/women/44.jpg', completed_deliveries: 203, on_time_rate: 97 },
-            { id: 'drv_3', driver_id: 'DRV003', name: 'Oscar Liem', status: 'available', phone: '+1 646-555-7780', email: 'oscar@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/men/85.jpg', completed_deliveries: 89, on_time_rate: 91 },
-            { id: 'drv_4', driver_id: 'DRV004', name: 'Dina Choi', status: 'available', phone: '+1 718-555-4419', email: 'dina@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/women/65.jpg', completed_deliveries: 178, on_time_rate: 95 },
-            { id: 'drv_5', driver_id: 'DRV005', name: 'Jake Huang', status: 'offduty', phone: '+1 917-555-2130', email: 'jake@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/men/22.jpg', completed_deliveries: 134, on_time_rate: 88 },
-            { id: 'drv_6', driver_id: 'DRV006', name: 'Leo Fernandez', status: 'available', phone: '+1 213-555-9932', email: 'leo@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/men/41.jpg', completed_deliveries: 245, on_time_rate: 96 },
-            { id: 'drv_7', driver_id: 'DRV007', name: 'Hana Lee', status: 'offduty', phone: '+1 415-555-8711', email: 'hana@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/women/28.jpg', completed_deliveries: 189, on_time_rate: 93 },
-            { id: 'drv_8', driver_id: 'DRV008', name: 'Chris Jordan', status: 'available', phone: '+1 503-555-3344', email: 'chris@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/men/56.jpg', completed_deliveries: 112, on_time_rate: 89 },
-            { id: 'drv_9', driver_id: 'DRV009', name: 'Linda Torres', status: 'offduty', phone: '+1 702-555-8456', email: 'linda@shipnow.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: 'https://randomuser.me/api/portraits/women/33.jpg', completed_deliveries: 167, on_time_rate: 92 }
+            { id: 'drv_1', driver_id: 'DRV001', name: 'Daniel Cooper', status: 'offduty', phone: '+1 408-555-0101', email: 'daniel@example.com', vehicle_type: 'cargo_van', vehicle_model: 'Mercedes Sprinter', vehicle_color: 'White', vehicle_plate: 'CA 5F3 8LQ', avatar: null, completed_deliveries: 156, on_time_rate: 94, isActive: false },
+            { id: 'drv_2', driver_id: 'DRV002', name: 'Ava Martinez', status: 'available', phone: '+1 310-555-0102', email: 'ava@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 203, on_time_rate: 97 },
+            { id: 'drv_3', driver_id: 'DRV003', name: 'Oscar Liem', status: 'available', phone: '+1 646-555-0103', email: 'oscar@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 89, on_time_rate: 91 },
+            { id: 'drv_4', driver_id: 'DRV004', name: 'Dina Choi', status: 'available', phone: '+1 718-555-0104', email: 'dina@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 178, on_time_rate: 95 },
+            { id: 'drv_5', driver_id: 'DRV005', name: 'Jake Huang', status: 'offduty', phone: '+1 917-555-0105', email: 'jake@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 134, on_time_rate: 88 },
+            { id: 'drv_6', driver_id: 'DRV006', name: 'Leo Fernandez', status: 'available', phone: '+1 213-555-0106', email: 'leo@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 245, on_time_rate: 96 },
+            { id: 'drv_7', driver_id: 'DRV007', name: 'Hana Lee', status: 'offduty', phone: '+1 415-555-0107', email: 'hana@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 189, on_time_rate: 93 },
+            { id: 'drv_8', driver_id: 'DRV008', name: 'Chris Jordan', status: 'available', phone: '+1 503-555-0108', email: 'chris@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 112, on_time_rate: 89 },
+            { id: 'drv_9', driver_id: 'DRV009', name: 'Linda Torres', status: 'offduty', phone: '+1 702-555-0109', email: 'linda@example.com', vehicle_type: null, vehicle_model: null, vehicle_color: null, vehicle_plate: null, avatar: null, completed_deliveries: 167, on_time_rate: 92 }
         ];
 
         // Sample orders data linked to drivers - for database seeding
@@ -7929,7 +7932,7 @@ RULES:
             { id: 'ord_5', order_id: 'ORD-2024-005', type: 'domestic', status: 'completed', origin_city: 'Yogyakarta', origin_address: 'Jl. Malioboro No. 5, Yogyakarta', origin_lat: -7.7956, origin_lng: 110.3695, destination_city: 'Klaten', destination_address: 'Jl. Pemuda No. 7, Klaten', destination_lat: -7.7063, destination_lng: 110.6071, customer_name: 'CV Peralatan Outdoor Jogja', customer_phone: '+62 274-555-0606', driver_id: 'drv_3', cargo_description: 'Peralatan Outdoor', cargo_weight: 380 },
             { id: 'ord_6', order_id: 'ORD-2024-006', type: 'domestic', status: 'completed', origin_city: 'Medan', origin_address: 'Jl. Gatot Subroto No. 80, Medan', origin_lat: 3.5952, origin_lng: 98.6722, destination_city: 'Binjai', destination_address: 'Jl. Soekarno-Hatta No. 12, Binjai', destination_lat: 3.6003, destination_lng: 98.4854, customer_name: 'PT Produk Segar Sumatra', customer_phone: '+62 61-555-0707', driver_id: 'drv_4', cargo_description: 'Produk Dingin Segar', cargo_weight: 650 },
             { id: 'ord_7', order_id: 'ORD-2024-007', type: 'transit', status: 'cancelled', origin_city: 'Makassar', origin_address: 'Jl. Urip Sumoharjo No. 45, Makassar', origin_lat: -5.1477, origin_lng: 119.4327, destination_city: 'Maros', destination_address: 'Jl. Poros Makassar-Maros No. 3, Maros', destination_lat: -5.0050, destination_lng: 119.5731, customer_name: 'CV Bahan Bangunan Sulsel', customer_phone: '+62 411-555-0808', driver_id: 'drv_5', cargo_description: 'Material Bangunan', cargo_weight: 1500 },
-            { id: 'ord_8', order_id: 'ORD-2024-008', type: 'domestic', status: 'completed', origin_city: 'Denpasar', origin_address: 'Jl. Gajah Mada No. 28, Denpasar', origin_lat: -8.6705, origin_lng: 115.2126, destination_city: 'Singaraja', destination_address: 'Jl. Ahmad Yani No. 9, Singaraja', destination_lat: -8.1120, destination_lng: 115.0880, customer_name: 'PT Tekstil Bali Indah', customer_phone: '+62 361-555-0909', driver_id: 'drv_6', cargo_description: 'Tekstil - 8 palet', cargo_weight: 720 }
+            { id: 'ord_8', order_id: 'ORD-2024-008', type: 'domestic', status: 'completed', origin_city: 'Denpasar', origin_address: 'Jl. Gajah Mada No. 28, Denpasar', origin_lat: -8.6705, origin_lng: 115.2126, destination_city: 'Singaraja', destination_address: 'Jl. Ahmad Yani No. 9, Singaraja', destination_lat: -8.1120, destination_lng: 115.0880, customer_name: 'PT Tekstil Bali Indah', customer_phone: '+62 361-555-0909', driver_id: 'drv_1', cargo_description: 'Tekstil - 8 palet', cargo_weight: 720 }
         ];
 
         async function waitForDatabaseReady(timeout = 5000) {
@@ -8460,10 +8463,15 @@ RULES:
         /**
          * Create driver card HTML
          */
-        // Generate placeholder avatar URL using ui-avatars API
+        // Draws the initials in the browser, so no driver name is sent to another service
         function getPlaceholderAvatar(name) {
-            const encodedName = encodeURIComponent(name);
-            return `https://ui-avatars.com/api/?name=${encodedName}&background=random&color=fff&size=128&font-size=0.4`;
+            const initials = String(name).trim().split(/\s+/).map(part => [...part][0] || '').join('')
+                .replace(/[<>&"']/g, '').substring(0, 2).toUpperCase();
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'
+                + '<rect width="128" height="128" fill="#6366f1"/>'
+                + '<text x="64" y="64" dy=".35em" text-anchor="middle" font-family="sans-serif" font-size="50" fill="#fff">'
+                + initials + '</text></svg>';
+            return 'data:image/svg+xml,' + encodeURIComponent(svg);
         }
 
         function createDriverCard(driver) {
@@ -8472,7 +8480,7 @@ RULES:
             const isSelected = selectedDriverId === driver.id;
             const vehicleIcon = vehicleIcons[driver.vehicle_type] || 'person';
             const vehicleText = driver.vehicle_model 
-                ? `${driver.vehicle_model} - ${driver.vehicle_color}` 
+                ? [driver.vehicle_model, driver.vehicle_color].filter(Boolean).join(' - ') 
                 : 'No Assigned Vehicle';
             
             // Use uploaded avatar, or placeholder, or initials fallback

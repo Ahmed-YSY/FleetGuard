@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "FleetGuard: solar-powered vehicle tracker with tamper detection"
+message: "If you use this project in your work, please cite the thesis. If you use the dashboard, also cite moonr5."
+type: software
+authors:
+  - family-names: Khalifa
+    given-names: Ahmed Yousef Saeed
+repository-code: "https://github.com/Ahmed-YSY/FleetGuard"
+license-url: "https://github.com/Ahmed-YSY/FleetGuard/blob/main/LICENSE"
+preferred-citation:
+  type: thesis
+  thesis-type: Bachelor's thesis
+  title: "Design and Implementation of an IoT-Based Vehicle Telemetry and Tamper Detection System Using ESP32, OBD-II, and V2X Communication"
+  authors:
+    - family-names: Khalifa
+      given-names: Ahmed Yousef Saeed
+  institution:
+    name: Swiss German University
+    city: Tangerang
+    country: ID
+  year: 2026
+  month: 6
+references:
+  - type: software
+    title: "SGU Logistics & Telemetry Dashboard, 2025–2026"
+    authors:
+      - alias: moonr5
+    repository-code: "https://github.com/moonr5/Vision"

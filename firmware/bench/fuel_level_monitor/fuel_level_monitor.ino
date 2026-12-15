@@ -1,5 +1,6 @@
 // FleetGuard bench tool: fuel level monitor (ESP32 + analog probe)
-// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa. All rights reserved.
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 //
 // Used to calibrate the fuel probe and tune the theft detection before both
 // went into the tracker. On the bench a water-level sensor stands in for the

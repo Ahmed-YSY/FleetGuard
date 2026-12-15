@@ -1,5 +1,6 @@
 // FleetGuard bench tool: current monitor (ESP32 + INA226)
-// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa. All rights reserved.
+// Copyright (c) 2026 Ahmed Yousef Saeed Khalifa
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 //
 // Measures how much current the tracker draws, or how much the solar panel
 // delivers, and counts the amp-hours. The ESP32 joins a laptop hotspot with a
