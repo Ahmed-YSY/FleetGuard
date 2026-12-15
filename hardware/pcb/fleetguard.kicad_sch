@@ -2146,16 +2146,6 @@
 		)
 		(uuid "ff9e6f62-c476-455b-83f6-f8068ee9dd1d")
 	)
-	(label "SD_MOSI"
-		(at 173.99 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4ef9494e-af4d-4964-bf41-a20661d9a038")
-	)
 	(label ""
 		(at 135.89 110.49 0)
 		(effects
